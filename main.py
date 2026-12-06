@@ -2,6 +2,8 @@ import pygame
 
 pygame.init()
 
+font = pygame.font.SysFont("arial", 30)
+
 screen = pygame.display.set_mode((1000, 700))
 
 running = True
