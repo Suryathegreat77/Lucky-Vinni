@@ -12,7 +12,7 @@ dealer.append(deck.pop())
 print("Your hand:", player)
 print("Your score:", hand_score(player))
 
-print(dealer[0])
+print(f"dealer's card: {dealer[0]}")
 
 busted = False
 
