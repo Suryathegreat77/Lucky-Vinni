@@ -12,4 +12,18 @@ def make_deck():
     random.shuffle(deck)
     return deck
 
-print(len(make_deck()))
+def card_value(card):
+    rank = card[0]
+    if rank in ["J", "Q", "K"]:
+        return 10
+    elif rank == "A":
+        return 11
+    else:
+        return int(rank)
+
+if __name__ == "__main__":
+    print(len(make_deck()))
+
+    print(card_value(("K", "heart")))
+    print(card_value(("A", "spade")))
+    print(card_value(("7", "club")))  
