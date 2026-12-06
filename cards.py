@@ -21,9 +21,29 @@ def card_value(card):
     else:
         return int(rank)
 
+def hand_score(hand):
+    total = 0
+    aces = 0
+    for card in hand:
+        total += card_value(card)
+        if card[0] == "A":
+            aces += 1
+    while total > 21 and aces > 0:
+        total = total - 10
+        aces = aces - 1
+    return total
+
+# Test area
 if __name__ == "__main__":
+    # make_deck()
     print(len(make_deck()))
 
+    # card_value(card)
     print(card_value(("K", "heart")))
     print(card_value(("A", "spade")))
-    print(card_value(("7", "club")))  
+    print(card_value(("7", "club")))
+
+    # hand_score(hand)
+    print(hand_score([("A", "spade"), ("9", "heart")]))
+    print(hand_score([("A", "spade"), ("9", "heart"), ("Q", "heart")]))
+    print(hand_score([("A", "spade"), ("9", "heart"), ("5", "club")]))
