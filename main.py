@@ -1,4 +1,5 @@
 import pygame
+from cards import make_deck, hand_score
 
 pygame.init()
 
@@ -25,6 +26,15 @@ def draw_card(card, x, y):
     screen.blit(rank_text, (x + 8, y + 8))
     screen.blit(suit_text, (x + 8, y + 45))
 
+deck = make_deck()
+player = []
+dealer = []
+
+player.append(deck.pop())
+player.append(deck.pop())
+dealer.append(deck.pop())
+dealer.append(deck.pop())
+
 while running:
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
@@ -32,7 +42,11 @@ while running:
 
     screen.fill((20, 90, 40))
 
-    draw_card(("K", "heart"), 100, 100)
+    for i in range(len(player)):
+        draw_card(player[i], (100 + (i * 110)), 450)
+
+    for i in range(len(dealer)):
+        draw_card(dealer[i], (100 + (i * 110)), 100)
 
     pygame.display.flip()
 
