@@ -46,7 +46,10 @@ while running:
         draw_card(player[i], (100 + (i * 110)), 450)
 
     for i in range(len(dealer)):
-        draw_card(dealer[i], (100 + (i * 110)), 100)
+        if i == 1:
+            pygame.draw.rect(screen, (150, 20, 20), (210, 100, 100, 150))
+        else:
+            draw_card(dealer[i], (100 + (i * 110)), 100)
 
     pygame.display.flip()
 
