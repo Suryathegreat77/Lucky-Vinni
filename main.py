@@ -35,13 +35,21 @@ player.append(deck.pop())
 dealer.append(deck.pop())
 dealer.append(deck.pop())
 
+hit_button = pygame.Rect(700, 300, 150, 60)
+
 while running:
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             running = False
-
+        if event.type == pygame.MOUSEBUTTONDOWN:
+            pass
+        
     screen.fill((20, 90, 40))
 
+    pygame.draw.rect(screen, "white", hit_button)
+    hit_text = font.render("HIT!", True, (0, 0, 0))
+    screen.blit(hit_text, ((hit_button.x + 20), (hit_button.y + 10)))
+    
     for i in range(len(player)):
         draw_card(player[i], (100 + (i * 110)), 450)
 
