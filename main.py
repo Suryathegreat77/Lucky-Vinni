@@ -42,8 +42,9 @@ while running:
         if event.type == pygame.QUIT:
             running = False
         if event.type == pygame.MOUSEBUTTONDOWN:
-            pass
-        
+            if hit_button.collidepoint(event.pos) == True:
+                player.append(deck.pop())
+
     screen.fill((20, 90, 40))
 
     pygame.draw.rect(screen, "white", hit_button)
