@@ -60,6 +60,10 @@ while running:
         else:
             draw_card(dealer[i], (100 + (i * 110)), 100)
 
+    score_player = hand_score(player)
+    score_font = font.render(f"Your Score: {hand_score(player)}", True, (0, 0, 0))
+    screen.blit(score_font, (100, 410))
+
     pygame.display.flip()
 
     clock.tick(60)
