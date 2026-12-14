@@ -37,15 +37,23 @@ dealer.append(deck.pop())
 
 hit_button = pygame.Rect(700, 300, 150, 60)
 
+current = "player_turn"
+
 while running:
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             running = False
         if event.type == pygame.MOUSEBUTTONDOWN:
-            if hit_button.collidepoint(event.pos) == True:
+            if (hit_button.collidepoint(event.pos) == True) and (current == "player_turn"):
                 player.append(deck.pop())
+                if (hand_score(player) > 21):
+                    current = "game over"
+                    print("you lost! awww")
 
     screen.fill((20, 90, 40))
+
+    if current == "game over":
+        pass
 
     pygame.draw.rect(screen, "white", hit_button)
     hit_text = font.render("HIT!", True, (0, 0, 0))
