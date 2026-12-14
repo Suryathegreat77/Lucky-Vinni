@@ -69,7 +69,7 @@ while running:
     screen.fill((20, 90, 40))
 
     if current == "game over":
-        pass
+        textdraw("BUSTED !", 550, 200, "red", scale = 4)
 
     pygame.draw.rect(screen, "white", hit_button)
     hit_text = font.render("HIT!", True, (0, 0, 0))
