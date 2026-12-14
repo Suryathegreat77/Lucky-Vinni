@@ -26,6 +26,22 @@ def draw_card(card, x, y):
     screen.blit(rank_text, (x + 8, y + 8))
     screen.blit(suit_text, (x + 8, y + 45))
 
+def textdraw(text, x, y, color, alpha=255, scale=3):
+    pic = font.render(text, False, color)
+    pic = pygame.transform.scale(pic, (pic.get_width() * scale, pic.get_height() * scale))
+    pic.set_alpha(alpha)
+    rect = pic.get_rect(center=(x, y))
+    
+    black_border = font.render(text, False, "black")
+    black_border = pygame.transform.scale(black_border, (black_border.get_width() * scale, black_border.get_height() * scale))
+    black_border.set_alpha(alpha)
+    
+    for dx in (-scale, 0, scale):
+        for dy in (-scale, 0, scale):
+            screen.blit(black_border, (rect.x + dx, rect.y + dy))
+
+    screen.blit(pic, rect)
+
 deck = make_deck()
 player = []
 dealer = []
