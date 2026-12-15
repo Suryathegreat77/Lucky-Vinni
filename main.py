@@ -60,11 +60,22 @@ while running:
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             running = False
+        if event.type == pygame.KEYDOWN:
+            if (event.key == pygame.K_r) and (current != "player_turn"):
+                current = "player_turn"
+                deck = make_deck()
+                player = []
+                dealer = []
+
+                player.append(deck.pop())
+                player.append(deck.pop())
+                dealer.append(deck.pop())
+                dealer.append(deck.pop())
         if event.type == pygame.MOUSEBUTTONDOWN:
             if (hit_button.collidepoint(event.pos) == True) and (current == "player_turn"):
                 player.append(deck.pop())
                 if (hand_score(player) > 21):
-                    current = "game over"
+                    current = "busted"
                     print("you lost! awww")
             if (stand_button.collidepoint(event.pos) == True) and (current == "player_turn"):
                 current = "dealer_turn"
@@ -74,7 +85,7 @@ while running:
                 if (hand_score(dealer) > 21):
                     current = "win"
                 elif (hand_score(dealer)) > (hand_score(player)):
-                    current = "game over"
+                    current = "lose"
                 elif (hand_score(dealer)) < (hand_score(player)):
                     current = "win"
                 else:
@@ -82,7 +93,7 @@ while running:
 
     screen.fill((20, 90, 40))
 
-    if current == "game over":
+    if current == "busted":
         textdraw("BUSTED !", 550, 200, "red", scale = 4)
 
     pygame.draw.rect(screen, "white", hit_button)
@@ -97,7 +108,7 @@ while running:
         draw_card(player[i], (100 + (i * 110)), 450)
 
     for i in range(len(dealer)):
-        if i == 1:
+        if i == 1 and current == "player_turn":
             pygame.draw.rect(screen, (150, 20, 20), (210, 100, 100, 150))
         else:
             draw_card(dealer[i], (100 + (i * 110)), 100)
