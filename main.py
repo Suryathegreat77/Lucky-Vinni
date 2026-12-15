@@ -42,19 +42,30 @@ def textdraw(text, x, y, color, alpha=255, scale=3):
 
     screen.blit(pic, rect)
 
-deck = make_deck()
-player = []
-dealer = []
-
-player.append(deck.pop())
-player.append(deck.pop())
-dealer.append(deck.pop())
-dealer.append(deck.pop())
 
 hit_button = pygame.Rect(700, 300, 150, 60)
 stand_button = pygame.Rect(700, 150, 150, 60)
 
+deck = make_deck()
+player = []
+dealer = []
+
 current = "player_turn"
+
+def new_round():
+    global deck, player, dealer, current
+    deck = make_deck()
+    player = []
+    dealer = []
+
+    player.append(deck.pop())
+    player.append(deck.pop())
+    dealer.append(deck.pop())
+    dealer.append(deck.pop())
+
+    current = "player_turn"
+
+new_round()
 
 while running:
     for event in pygame.event.get():
@@ -62,15 +73,7 @@ while running:
             running = False
         if event.type == pygame.KEYDOWN:
             if (event.key == pygame.K_r) and (current != "player_turn"):
-                current = "player_turn"
-                deck = make_deck()
-                player = []
-                dealer = []
-
-                player.append(deck.pop())
-                player.append(deck.pop())
-                dealer.append(deck.pop())
-                dealer.append(deck.pop())
+                new_round()
         if event.type == pygame.MOUSEBUTTONDOWN:
             if (hit_button.collidepoint(event.pos) == True) and (current == "player_turn"):
                 player.append(deck.pop())
