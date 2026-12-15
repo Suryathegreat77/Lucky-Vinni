@@ -98,6 +98,12 @@ while running:
 
     if current == "busted":
         textdraw("BUSTED !", 550, 200, "red", scale = 4)
+    elif current == "win":
+        textdraw("YOU WON !", 550, 200, "green", scale = 4)
+    elif current == "lose":
+        textdraw("DEALER WON !", 550, 200, "white", scale = 4)
+    elif current == "push":
+        textdraw("PUSH !", 550, 200, "yellow", scale = 4)
 
     pygame.draw.rect(screen, "white", hit_button)
     hit_text = font.render("HIT!", True, (0, 0, 0))
