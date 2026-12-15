@@ -52,6 +52,7 @@ dealer.append(deck.pop())
 dealer.append(deck.pop())
 
 hit_button = pygame.Rect(700, 300, 150, 60)
+stand_button = pygame.Rect(700, 150, 150, 60)
 
 current = "player_turn"
 
@@ -65,6 +66,8 @@ while running:
                 if (hand_score(player) > 21):
                     current = "game over"
                     print("you lost! awww")
+            if (stand_button.collidepoint(event.pos) == True) and (current == "player_turn"):
+                current = "dealer_turn"
 
     screen.fill((20, 90, 40))
 
@@ -74,7 +77,11 @@ while running:
     pygame.draw.rect(screen, "white", hit_button)
     hit_text = font.render("HIT!", True, (0, 0, 0))
     screen.blit(hit_text, ((hit_button.x + 20), (hit_button.y + 10)))
-    
+
+    pygame.draw.rect(screen, "white", stand_button)
+    stand_text = font.render("STAND!", True, (0, 0, 0))
+    screen.blit(stand_text, ((stand_button.x + 20), (stand_button.y + 10)))
+
     for i in range(len(player)):
         draw_card(player[i], (100 + (i * 110)), 450)
 
