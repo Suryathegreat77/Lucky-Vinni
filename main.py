@@ -68,6 +68,17 @@ while running:
                     print("you lost! awww")
             if (stand_button.collidepoint(event.pos) == True) and (current == "player_turn"):
                 current = "dealer_turn"
+                while (hand_score(dealer) < 17):
+                    dealer.append(deck.pop())
+
+                if (hand_score(dealer) > 21):
+                    current = "win"
+                elif (hand_score(dealer)) > (hand_score(player)):
+                    current = "game over"
+                elif (hand_score(dealer)) < (hand_score(player)):
+                    current = "win"
+                else:
+                    current = "push"
 
     screen.fill((20, 90, 40))
 
