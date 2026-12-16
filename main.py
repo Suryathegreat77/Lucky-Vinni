@@ -52,7 +52,7 @@ dealer = []
 
 current = "player_turn"
 
-chips = 500
+chips = 50
 bet = 50
 
 def new_round():
@@ -75,8 +75,11 @@ while running:
         if event.type == pygame.QUIT:
             running = False
         if event.type == pygame.KEYDOWN:
-            if (event.key == pygame.K_r) and (current != "player_turn"):
-                new_round()
+            if (event.key == pygame.K_r) and (current != "player_turn") and (current != "pawn_shop"):
+                if chips <= 0:
+                    current = "pawn_shop"
+                else:
+                    new_round()
         if event.type == pygame.MOUSEBUTTONDOWN:
             if (hit_button.collidepoint(event.pos) == True) and (current == "player_turn"):
                 player.append(deck.pop())
@@ -102,15 +105,6 @@ while running:
 
     screen.fill((20, 90, 40))
 
-    if current == "busted":
-        textdraw("BUSTED !", 550, 200, "red", scale = 4)
-    elif current == "win":
-        textdraw("YOU WON !", 550, 200, "green", scale = 4)
-    elif current == "lose":
-        textdraw("DEALER WON !", 550, 200, "white", scale = 4)
-    elif current == "push":
-        textdraw("PUSH !", 550, 200, "yellow", scale = 4)
-
     pygame.draw.rect(screen, "white", hit_button)
     hit_text = font.render("HIT!", True, (0, 0, 0))
     screen.blit(hit_text, ((hit_button.x + 20), (hit_button.y + 10)))
@@ -133,6 +127,17 @@ while running:
 
     chips_font = font.render(f"Chips: {chips}", True, (255, 255, 255))
     screen.blit(chips_font, (100, 370))
+
+    if current == "busted":
+        textdraw("BUSTED !", 550, 330, "red", scale = 4)
+    elif current == "win":
+        textdraw("YOU WON !", 550, 330, "green", scale = 4)
+    elif current == "lose":
+        textdraw("DEALER WON !", 550, 330, "white", scale = 4)
+    elif current == "push":
+        textdraw("PUSH !", 550, 330, "yellow", scale = 4)
+    elif current == "pawn_shop":
+        textdraw("OUT OF CHIPS!! WHAT CAN YOU PAWN ?", 550, 330, "darkgrey", scale = 1)
 
     pygame.display.flip()
 
