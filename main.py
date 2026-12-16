@@ -43,8 +43,8 @@ def textdraw(text, x, y, color, alpha=255, scale=3):
     screen.blit(pic, rect)
 
 
-hit_button = pygame.Rect(700, 300, 150, 60)
-stand_button = pygame.Rect(700, 150, 150, 60)
+hit_button = pygame.Rect(750, 370, 200, 60)
+stand_button = pygame.Rect(750, 460, 200, 60)
 
 deck = make_deck()
 player = []
@@ -54,6 +54,7 @@ current = "player_turn"
 
 chips = 50
 bet = 50
+pawn_button = pygame.Rect(350, 360, 300, 60)
 
 def new_round():
     global deck, player, dealer, current
@@ -102,42 +103,53 @@ while running:
                     chips += bet
                 else:
                     current = "push"
+            if (pawn_button.collidepoint(event.pos) == True) and (current == "pawn_shop"):
+                chips += 200
+                new_round()
 
     screen.fill((20, 90, 40))
 
     pygame.draw.rect(screen, "white", hit_button)
     hit_text = font.render("HIT!", True, (0, 0, 0))
-    screen.blit(hit_text, ((hit_button.x + 20), (hit_button.y + 10)))
+    hit_center = hit_text.get_rect(center = (hit_button.center))
+    screen.blit(hit_text, hit_center)
 
     pygame.draw.rect(screen, "white", stand_button)
     stand_text = font.render("STAND!", True, (0, 0, 0))
-    screen.blit(stand_text, ((stand_button.x + 20), (stand_button.y + 10)))
+    stand_center = stand_text.get_rect(center = (stand_button.center))
+    screen.blit(stand_text, stand_center)
+
+    if current == "pawn_shop":
+        pygame.draw.rect(screen, "white", pawn_button)
+        pawn_text = font.render("PAWN SOMETHING !", True, (0, 0, 0))
+        text_center = pawn_text.get_rect(center = (pawn_button.center))
+        screen.blit(pawn_text, text_center)
 
     for i in range(len(player)):
-        draw_card(player[i], (100 + (i * 110)), 450)
+        draw_card(player[i], (100 + (i * 110)), 470)
 
     for i in range(len(dealer)):
         if i == 1 and current == "player_turn":
-            pygame.draw.rect(screen, (150, 20, 20), (210, 100, 100, 150))
+            pygame.draw.rect(screen, (150, 20, 20), (210, 60, 100, 150))
         else:
-            draw_card(dealer[i], (100 + (i * 110)), 100)
+            draw_card(dealer[i], (100 + (i * 110)), 60)
 
     score_font = font.render(f"Your Score: {hand_score(player)}", True, (255, 255, 255))
-    screen.blit(score_font, (100, 410))
+    screen.blit(score_font, (100, 420))
 
     chips_font = font.render(f"Chips: {chips}", True, (255, 255, 255))
     screen.blit(chips_font, (100, 370))
 
     if current == "busted":
-        textdraw("BUSTED !", 550, 330, "red", scale = 4)
+        textdraw("BUSTED !", 500, 300, "red", scale = 4)
     elif current == "win":
-        textdraw("YOU WON !", 550, 330, "green", scale = 4)
+        textdraw("YOU WON !", 500, 300, "green", scale = 4)
     elif current == "lose":
-        textdraw("DEALER WON !", 550, 330, "white", scale = 4)
+        textdraw("DEALER WON !", 500, 300, "white", scale = 4)
     elif current == "push":
-        textdraw("PUSH !", 550, 330, "yellow", scale = 4)
+        textdraw("PUSH !", 500, 300, "yellow", scale = 4)
     elif current == "pawn_shop":
-        textdraw("OUT OF CHIPS!! WHAT CAN YOU PAWN ?", 550, 330, "darkgrey", scale = 1)
+        textdraw("OUT OF CHIPS!! WHAT CAN YOU PAWN ?", 500, 300, "darkgrey", scale = 1)
 
     pygame.display.flip()
 
