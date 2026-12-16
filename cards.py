@@ -33,6 +33,9 @@ def hand_score(hand):
         aces = aces - 1
     return total
 
+def is_natural(hand):
+    return (len(hand) == 2) and (hand_score(hand) == 21)
+
 # Test area
 if __name__ == "__main__":
     # make_deck()
@@ -47,3 +50,8 @@ if __name__ == "__main__":
     print(hand_score([("A", "spade"), ("9", "heart")]))
     print(hand_score([("A", "spade"), ("9", "heart"), ("Q", "heart")]))
     print(hand_score([("A", "spade"), ("9", "heart"), ("5", "club")]))
+
+    # is_natural(hand)
+    print(is_natural([("A", "spade"), ("K", "heart")]))
+    print(is_natural([("10", "club"), ("5", "heart"), ("6", "spade")]))
+    print(is_natural([("10", "club"), ("9", "heart")]))
