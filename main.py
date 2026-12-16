@@ -1,5 +1,5 @@
 import pygame
-from cards import make_deck, hand_score
+from cards import make_deck, hand_score, is_natural
 
 pygame.init()
 
@@ -52,14 +52,14 @@ dealer = []
 
 current = "player_turn"
 
-chips = 50
+chips = 500
 bet = 50
 pawn_button = pygame.Rect(350, 360, 300, 60)
 
 def new_round():
-    global deck, player, dealer, current
+    global deck, player, dealer, current, chips
     deck = make_deck()
-    player = []
+    player = [("A", "spade"), ("K", "heart")]
     dealer = []
 
     player.append(deck.pop())
@@ -68,6 +68,15 @@ def new_round():
     dealer.append(deck.pop())
 
     current = "player_turn"
+
+    if is_natural(player) and not is_natural(dealer):
+        current = "blackjack"
+        chips += (bet + (bet // 2))
+    elif not is_natural(player) and is_natural(dealer):
+        current = "lose"
+        chips -= bet
+    elif is_natural(player) and is_natural(dealer):
+        current = "push"
 
 new_round()
 
@@ -150,6 +159,9 @@ while running:
         textdraw("PUSH !", 500, 300, "yellow", scale = 4)
     elif current == "pawn_shop":
         textdraw("OUT OF CHIPS!! WHAT CAN YOU PAWN ?", 500, 300, "darkgrey", scale = 1)
+    
+    if current == "blackjack":
+        textdraw("BLACKJACK !", 500, 300, "pink", scale = 4)
 
     pygame.display.flip()
 
