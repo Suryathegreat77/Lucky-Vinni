@@ -52,6 +52,9 @@ dealer = []
 
 current = "player_turn"
 
+chips = 500
+bet = 50
+
 def new_round():
     global deck, player, dealer, current
     deck = make_deck()
@@ -79,7 +82,7 @@ while running:
                 player.append(deck.pop())
                 if (hand_score(player) > 21):
                     current = "busted"
-                    print("you lost! awww")
+                    chips -= bet
             if (stand_button.collidepoint(event.pos) == True) and (current == "player_turn"):
                 current = "dealer_turn"
                 while (hand_score(dealer) < 17):
@@ -87,10 +90,13 @@ while running:
 
                 if (hand_score(dealer) > 21):
                     current = "win"
+                    chips += bet
                 elif (hand_score(dealer)) > (hand_score(player)):
                     current = "lose"
+                    chips -= bet
                 elif (hand_score(dealer)) < (hand_score(player)):
                     current = "win"
+                    chips += bet
                 else:
                     current = "push"
 
@@ -122,9 +128,11 @@ while running:
         else:
             draw_card(dealer[i], (100 + (i * 110)), 100)
 
-    score_player = hand_score(player)
-    score_font = font.render(f"Your Score: {hand_score(player)}", True, (0, 0, 0))
+    score_font = font.render(f"Your Score: {hand_score(player)}", True, (255, 255, 255))
     screen.blit(score_font, (100, 410))
+
+    chips_font = font.render(f"Chips: {chips}", True, (255, 255, 255))
+    screen.blit(chips_font, (100, 370))
 
     pygame.display.flip()
 
