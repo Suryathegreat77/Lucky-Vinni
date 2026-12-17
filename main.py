@@ -46,6 +46,7 @@ def textdraw(text, x, y, color, alpha=255, scale=3):
 hit_button = pygame.Rect(750, 370, 200, 60)
 stand_button = pygame.Rect(750, 460, 200, 60)
 surrender_button = pygame.Rect(750, 550, 200, 60)
+pawn_button = pygame.Rect(350, 360, 300, 60)
 
 deck = make_deck()
 player = []
@@ -55,7 +56,6 @@ current = "player_turn"
 
 chips = 500
 bet = 50
-pawn_button = pygame.Rect(350, 360, 300, 60)
 
 def new_round():
     global deck, player, dealer, current, chips
