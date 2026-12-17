@@ -45,6 +45,7 @@ def textdraw(text, x, y, color, alpha=255, scale=3):
 
 hit_button = pygame.Rect(750, 370, 200, 60)
 stand_button = pygame.Rect(750, 460, 200, 60)
+surrender_button = pygame.Rect(750, 550, 200, 60)
 
 deck = make_deck()
 player = []
@@ -59,7 +60,7 @@ pawn_button = pygame.Rect(350, 360, 300, 60)
 def new_round():
     global deck, player, dealer, current, chips
     deck = make_deck()
-    player = [("A", "spade"), ("K", "heart")]
+    player = []
     dealer = []
 
     player.append(deck.pop())
@@ -115,6 +116,9 @@ while running:
             if (pawn_button.collidepoint(event.pos) == True) and (current == "pawn_shop"):
                 chips += 200
                 new_round()
+            if (surrender_button.collidepoint(event.pos) == True) and (current == "player_turn") and (len(player) == 2):
+                current = "surrender"
+                chips = (bet / 2)
 
     screen.fill((20, 90, 40))
 
@@ -162,6 +166,14 @@ while running:
     
     if current == "blackjack":
         textdraw("BLACKJACK !", 500, 300, "pink", scale = 4)
+    elif current == "surrender":
+        textdraw("YOU SURRENDERED !", 500, 300, "red", scale = 3)
+
+    if (current == "player_turn") and (len(player) == 2):
+        pygame.draw.rect(screen, "white", surrender_button)
+        surrender_text = font.render("SURRENDER", True, (0, 0, 0))
+        surrender_center = surrender_text.get_rect(center = (surrender_button.center))
+        screen.blit(surrender_text, surrender_center)
 
     pygame.display.flip()
 
