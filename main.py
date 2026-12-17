@@ -59,6 +59,8 @@ current = "player_turn"
 chips = 500
 bet = 50
 
+cam = open_cam()
+
 def new_round():
     global deck, player, dealer, current, chips
     deck = make_deck()
@@ -187,8 +189,14 @@ while running:
         photo_center = photo_text.get_rect(center = (photo_button.center))
         screen.blit(photo_text, photo_center)
 
+    frame = get_frame(cam)
+    if frame is not None:
+        cam_pic = pygame.image.frombuffer(frame.tobytes(), (640, 480), "BGR")
+        screen.blit(cam_pic, (0, 0))
+
     pygame.display.flip()
 
     clock.tick(60)
     
+cam.release()    
 pygame.quit()

@@ -8,7 +8,7 @@ def open_cam():
 def get_frame(cam):
     cam.read()
 
-    ok, frame = cam
+    ok, frame = cam.read()
 
     if ok == False:
         return None
