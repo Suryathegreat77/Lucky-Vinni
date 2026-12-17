@@ -1,5 +1,6 @@
 import pygame
 from cards import make_deck, hand_score, is_natural
+from webcam import get_frame, open_cam
 
 pygame.init()
 
@@ -47,6 +48,7 @@ hit_button = pygame.Rect(750, 370, 200, 60)
 stand_button = pygame.Rect(750, 460, 200, 60)
 surrender_button = pygame.Rect(750, 550, 200, 60)
 pawn_button = pygame.Rect(350, 360, 300, 60)
+photo_button = pygame.Rect(350, 600, 300, 60)
 
 deck = make_deck()
 player = []
@@ -86,7 +88,7 @@ while running:
         if event.type == pygame.QUIT:
             running = False
         if event.type == pygame.KEYDOWN:
-            if (event.key == pygame.K_r) and (current != "player_turn") and (current != "pawn_shop"):
+            if (event.key == pygame.K_r) and (current != "player_turn") and (current != "pawn_shop") and (current != "capture"):
                 if chips <= 0:
                     current = "pawn_shop"
                 else:
@@ -114,11 +116,13 @@ while running:
                 else:
                     current = "push"
             if (pawn_button.collidepoint(event.pos) == True) and (current == "pawn_shop"):
-                chips += 200
-                new_round()
+                current = "capture"
             if (surrender_button.collidepoint(event.pos) == True) and (current == "player_turn") and (len(player) == 2):
                 current = "surrender"
-                chips = (bet / 2)
+                chips -= (bet // 2)
+            if (photo_button.collidepoint(event.pos) == True) and (current == "capture"):
+                chips += 200
+                new_round()
 
     screen.fill((20, 90, 40))
 
@@ -168,12 +172,20 @@ while running:
         textdraw("BLACKJACK !", 500, 300, "pink", scale = 4)
     elif current == "surrender":
         textdraw("YOU SURRENDERED !", 500, 300, "red", scale = 3)
+    elif current == "capture":
+        textdraw("HOLD UP SOMETHING TO CAPTURE", 500, 300, "white", scale = 2)
 
     if (current == "player_turn") and (len(player) == 2):
         pygame.draw.rect(screen, "white", surrender_button)
         surrender_text = font.render("SURRENDER", True, (0, 0, 0))
         surrender_center = surrender_text.get_rect(center = (surrender_button.center))
         screen.blit(surrender_text, surrender_center)
+
+    if current == "capture":
+        pygame.draw.rect(screen, "white", photo_button)
+        photo_text = font.render("TAke PHOTo", True, (0, 0, 0))
+        photo_center = photo_text.get_rect(center = (photo_button.center))
+        screen.blit(photo_text, photo_center)
 
     pygame.display.flip()
 
