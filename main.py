@@ -59,7 +59,7 @@ current = "player_turn"
 chips = 500
 bet = 50
 
-cam = open_cam()
+cam = None
 
 def new_round():
     global deck, player, dealer, current, chips
@@ -119,10 +119,14 @@ while running:
                     current = "push"
             if (pawn_button.collidepoint(event.pos) == True) and (current == "pawn_shop"):
                 current = "capture"
+                cam = open_cam()
             if (surrender_button.collidepoint(event.pos) == True) and (current == "player_turn") and (len(player) == 2):
                 current = "surrender"
                 chips -= (bet // 2)
             if (photo_button.collidepoint(event.pos) == True) and (current == "capture"):
+                if cam is not None:
+                    cam.release()
+                    cam = None
                 chips += 200
                 new_round()
 
@@ -185,18 +189,21 @@ while running:
 
     if current == "capture":
         pygame.draw.rect(screen, "white", photo_button)
-        photo_text = font.render("TAke PHOTo", True, (0, 0, 0))
+        photo_text = font.render("TAKE PHOTO", True, (0, 0, 0))
         photo_center = photo_text.get_rect(center = (photo_button.center))
         screen.blit(photo_text, photo_center)
 
-    frame = get_frame(cam)
-    if frame is not None:
-        cam_pic = pygame.image.frombuffer(frame.tobytes(), (640, 480), "BGR")
-        screen.blit(cam_pic, (0, 0))
+        if cam is not None:
+            frame = get_frame(cam)
+            if frame is not None:
+                cam_pic = pygame.image.frombuffer(frame.tobytes(), (640, 480), "BGR")
+                cam_pic = pygame.transform.scale(cam_pic, (320, 240))
+                screen.blit(cam_pic, (340, 30))
 
     pygame.display.flip()
 
     clock.tick(60)
-    
-cam.release()    
+
+if cam is not None:
+    cam.release()
 pygame.quit()
