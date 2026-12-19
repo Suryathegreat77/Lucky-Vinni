@@ -126,14 +126,17 @@ while running:
                 current = "surrender"
                 chips -= (bet // 2)
             if (photo_button.collidepoint(event.pos) == True) and (current == "capture"):
-                if cam is not None:
+                price = 50
+                if (cam is not None):
                     snapshot = get_frame(cam)
                     if (snapshot is not None):
                         snap_pic = pygame.image.frombuffer(snapshot.tobytes(), (640, 480), "BGR")
                         snap_pic = pygame.transform.scale(snap_pic, (200, 150))
+                        price = int(snapshot.mean())
+                        print(price)
                     cam.release()
                     cam = None
-                chips += 200
+                chips += price
                 new_round()
 
     screen.fill((20, 90, 40))
