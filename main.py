@@ -56,10 +56,12 @@ dealer = []
 
 current = "player_turn"
 
-chips = 500
+chips = 50
 bet = 50
 
 cam = None
+snapshot = None
+snap_pic = None
 
 def new_round():
     global deck, player, dealer, current, chips
@@ -125,6 +127,10 @@ while running:
                 chips -= (bet // 2)
             if (photo_button.collidepoint(event.pos) == True) and (current == "capture"):
                 if cam is not None:
+                    snapshot = get_frame(cam)
+                    if (snapshot is not None):
+                        snap_pic = pygame.image.frombuffer(snapshot.tobytes(), (640, 480), "BGR")
+                        snap_pic = pygame.transform.scale(snap_pic, (200, 150))
                     cam.release()
                     cam = None
                 chips += 200
@@ -199,6 +205,10 @@ while running:
                 cam_pic = pygame.image.frombuffer(frame.tobytes(), (640, 480), "BGR")
                 cam_pic = pygame.transform.scale(cam_pic, (320, 240))
                 screen.blit(cam_pic, (340, 30))
+
+    if snap_pic is not None:
+        pygame.draw.rect(screen, "white", (700, 60, 220, 200))
+        screen.blit(snap_pic, (710, 70))
 
     pygame.display.flip()
 
