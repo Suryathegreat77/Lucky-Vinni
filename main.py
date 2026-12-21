@@ -26,6 +26,13 @@ for suit in suits:
 def draw_card(card, x, y):
     screen.blit(card_images[card], (x, y))
 
+def card_back(x, y):
+    pygame.draw.rect(screen, "white", (x, y, 100, 150), border_radius = 8)
+    pygame.draw.rect(screen, (150, 20, 20), (x + 5, y + 5, 90, 140), border_radius = 8)
+    v = font.render("V", True, (230, 190, 60))
+    v_rect = v.get_rect(center = (x + 50, y + 75))
+    screen.blit(v, v_rect)
+
 def textdraw(text, x, y, color, alpha=255, scale=3):
     pic = font.render(text, False, color)
     pic = pygame.transform.scale(pic, (pic.get_width() * scale, pic.get_height() * scale))
@@ -182,7 +189,7 @@ while running:
 
     for i in range(len(dealer)):
         if i == 1 and current == "player_turn":
-            pygame.draw.rect(screen, (150, 20, 20), (210, 60, 100, 150))
+            card_back((100 + (i * 110)), 60)
         else:
             draw_card(dealer[i], (100 + (i * 110)), 60)
 
