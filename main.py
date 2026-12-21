@@ -55,7 +55,7 @@ dealer = []
 
 current = "player_turn"
 
-chips = 50
+chips = 500
 bet = 50
 
 cam = None
@@ -66,6 +66,14 @@ pay_txt = ""
 pay_time = 0
 
 def new_round():
+    global player, dealer, current, bet
+    player = []
+    dealer = []
+    current = "betting"
+    if bet > chips:
+        bet = chips
+
+def deal():
     global deck, player, dealer, current, chips
     deck = make_deck()
     player = []
@@ -99,6 +107,15 @@ while running:
                     current = "pawn_shop"
                 else:
                     new_round()
+            if current == "betting":
+                if event.key == pygame.K_UP:
+                    bet = min(bet + 5, chips)
+                elif event.key == pygame.K_DOWN:
+                    bet = max(bet - 5, 5)
+            
+            if (current == "betting") and (event.key == pygame.K_RETURN):
+                deal()
+
         if event.type == pygame.MOUSEBUTTONDOWN:
             if (hit_button.collidepoint(event.pos) == True) and (current == "player_turn"):
                 player.append(deck.pop())
@@ -219,6 +236,13 @@ while running:
     if (pay_time > 0):
         textdraw(pay_txt, 500, 340, "yellow", scale = 2)
         pay_time -= 1
+
+    bet_font = font.render(f"Bet: {bet}", True, (255, 255, 255))
+    screen.blit(bet_font, (100, 330))
+
+    if current == "betting":
+        textdraw("PLACE YOUR BET", 500, 300, "white", scale = 3)
+        textdraw("UP / DOWN to change, ENTER to deal", 500, 360, "white", scale = 1)
 
     pygame.display.flip()
 
