@@ -62,6 +62,9 @@ cam = None
 snapshot = None
 snap_pic = None
 
+pay_txt = ""
+pay_time = 0
+
 def new_round():
     global deck, player, dealer, current, chips
     deck = make_deck()
@@ -132,10 +135,11 @@ while running:
                         snap_pic = pygame.image.frombuffer(snapshot.tobytes(), (640, 480), "BGR")
                         snap_pic = pygame.transform.scale(snap_pic, (200, 150))
                         price = int(snapshot.mean())
-                        print(price)
                     cam.release()
                     cam = None
                 chips += price
+                pay_txt = f"VINNY PAYS {price} CHIPS"
+                pay_time = 180
                 new_round()
 
     screen.fill((20, 90, 40))
@@ -211,6 +215,10 @@ while running:
     if snap_pic is not None:
         pygame.draw.rect(screen, "white", (700, 60, 220, 200))
         screen.blit(snap_pic, (710, 70))
+
+    if (pay_time > 0):
+        textdraw(pay_txt, 500, 340, "yellow", scale = 2)
+        pay_time -= 1
 
     pygame.display.flip()
 
