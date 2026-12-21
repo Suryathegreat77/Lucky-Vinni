@@ -1,5 +1,5 @@
 import pygame
-from cards import make_deck, hand_score, is_natural
+from cards import make_deck, hand_score, is_natural, suits, ranks
 from webcam import get_frame, open_cam
 
 pygame.init()
@@ -12,20 +12,19 @@ running = True
 
 clock = pygame.time.Clock()
 
+suit_names = {"heart": "Hearts", "diamond": "Tiles", "club": "Clovers", "spade": "Pikes"}
+rank_names = {"J": "Jack", "Q": "Queen", "K": "King"}
+
+card_images = {}
+for suit in suits:
+    for rank in ranks:
+        path = f"assets/cards/{suit_names[suit]}_{rank_names.get(rank, rank)}_white.png"
+        img = pygame.image.load(path).convert_alpha()
+        img = pygame.transform.scale(img, (100, 150))
+        card_images[(rank, suit)] = img
+
 def draw_card(card, x, y):
-    rank, suit = card
-    if suit in ["heart", "diamond"]:
-        color = (200, 30, 30)
-    else:
-        color = (0, 0, 0)
-
-    pygame.draw.rect(screen, (255, 255, 255), (x, y, 100, 150))
-    pygame.draw.rect(screen, (0, 0, 0), (x, y, 100, 150), 3)
-
-    rank_text = font.render(rank, True, color)
-    suit_text = font.render(suit, True, color)
-    screen.blit(rank_text, (x + 8, y + 8))
-    screen.blit(suit_text, (x + 8, y + 45))
+    screen.blit(card_images[card], (x, y))
 
 def textdraw(text, x, y, color, alpha=255, scale=3):
     pic = font.render(text, False, color)
