@@ -98,6 +98,8 @@ def deal():
     elif is_natural(player) and is_natural(dealer):
         current = "push"
 
+debt = 0
+
 while running:
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
@@ -141,6 +143,7 @@ while running:
                     current = "push"
             if (pawn_button.collidepoint(event.pos) == True) and (current == "pawn_shop"):
                 chips += 100
+                debt += 120
                 pay_txt = "VINNY LENDS YOU 100 CHIPS"
                 pay_time = 180
                 new_round()
@@ -218,6 +221,9 @@ while running:
 
     bet_font = font.render(f"Bet: {bet}", True, (255, 255, 255))
     screen.blit(bet_font, (100, 330))
+    if (debt > 0):
+        debt_font = font.render(f"DEBT : {debt}", True, (255, 90, 90))
+        screen.blit(debt_font, (100, 290))
 
     if current == "betting":
         textdraw("PLACE YOUR BET", 500, 300, "white", scale = 3)
