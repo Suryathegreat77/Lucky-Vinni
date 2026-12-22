@@ -61,7 +61,7 @@ deck = make_deck()
 player = []
 dealer = []
 
-current = "player_turn"
+current = "menu"
 
 chips = 500
 bet = 50
@@ -103,7 +103,7 @@ def deal():
     elif is_natural(player) and is_natural(dealer):
         current = "push"
 
-new_round()
+play_button = pygame.Rect(350, 400, 300, 60)
 
 while running:
     for event in pygame.event.get():
@@ -165,6 +165,9 @@ while running:
                 chips += price
                 pay_txt = f"VINNY PAYS {price} CHIPS"
                 pay_time = 180
+                new_round()
+            
+            if (play_button.collidepoint(event.pos) == True) and current == "menu":
                 new_round()
 
     screen.fill((20, 90, 40))
@@ -252,6 +255,14 @@ while running:
     if current == "betting":
         textdraw("PLACE YOUR BET", 500, 300, "white", scale = 3)
         textdraw("UP / DOWN to change, ENTER to deal", 500, 360, "white", scale = 1)
+
+    if (current == "menu"):
+        screen.fill((15, 40, 20))
+        textdraw("LUCKY VINNY'S", 500, 300, "white", scale = 3)
+        pygame.draw.rect(screen, "white", play_button)
+        play_text = font.render("PLAY!", True, (0, 0, 0))
+        play_center = play_text.get_rect(center = (play_button.center))
+        screen.blit(play_text, play_center)
 
     pygame.display.flip()
 
