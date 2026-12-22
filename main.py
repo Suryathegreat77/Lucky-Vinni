@@ -1,6 +1,5 @@
 import pygame
 from cards import make_deck, hand_score, is_natural, suits, ranks
-from webcam import get_frame, open_cam
 
 pygame.init()
 
@@ -54,8 +53,8 @@ def textdraw(text, x, y, color, alpha=255, scale=3):
 hit_button = pygame.Rect(750, 370, 200, 60)
 stand_button = pygame.Rect(750, 460, 200, 60)
 surrender_button = pygame.Rect(750, 550, 200, 60)
-pawn_button = pygame.Rect(350, 360, 300, 60)
-photo_button = pygame.Rect(350, 600, 300, 60)
+pawn_button = pygame.Rect(325, 360, 350, 60)
+play_button = pygame.Rect(350, 400, 300, 60)
 
 deck = make_deck()
 player = []
@@ -63,12 +62,8 @@ dealer = []
 
 current = "menu"
 
-chips = 500
+chips = 50
 bet = 50
-
-cam = None
-snapshot = None
-snap_pic = None
 
 pay_txt = ""
 pay_time = 0
@@ -103,14 +98,12 @@ def deal():
     elif is_natural(player) and is_natural(dealer):
         current = "push"
 
-play_button = pygame.Rect(350, 400, 300, 60)
-
 while running:
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             running = False
         if event.type == pygame.KEYDOWN:
-            if (event.key == pygame.K_r) and (current != "player_turn") and (current != "pawn_shop") and (current != "capture") and (current != "betting"):
+            if (event.key == pygame.K_r) and (current != "player_turn") and (current != "pawn_shop") and (current != "betting") and (current != "menu"):
                 if chips <= 0:
                     current = "pawn_shop"
                 else:
@@ -147,28 +140,15 @@ while running:
                 else:
                     current = "push"
             if (pawn_button.collidepoint(event.pos) == True) and (current == "pawn_shop"):
-                current = "capture"
-                cam = open_cam()
+                chips += 100
+                pay_txt = "VINNY LENDS YOU 100 CHIPS"
+                pay_time = 180
+                new_round()
+            if (play_button.collidepoint(event.pos) == True) and (current == "menu"):
+                new_round()
             if (surrender_button.collidepoint(event.pos) == True) and (current == "player_turn") and (len(player) == 2):
                 current = "surrender"
                 chips -= (bet // 2)
-            if (photo_button.collidepoint(event.pos) == True) and (current == "capture"):
-                price = 50
-                if (cam is not None):
-                    snapshot = get_frame(cam)
-                    if (snapshot is not None):
-                        snap_pic = pygame.image.frombuffer(snapshot.tobytes(), (640, 480), "BGR")
-                        snap_pic = pygame.transform.scale(snap_pic, (200, 150))
-                        price = int(snapshot.mean())
-                    cam.release()
-                    cam = None
-                chips += price
-                pay_txt = f"VINNY PAYS {price} CHIPS"
-                pay_time = 180
-                new_round()
-            
-            if (play_button.collidepoint(event.pos) == True) and current == "menu":
-                new_round()
 
     screen.fill((20, 90, 40))
 
@@ -185,7 +165,7 @@ while running:
 
     if current == "pawn_shop":
         pygame.draw.rect(screen, "white", pawn_button)
-        pawn_text = font.render("PAWN SOMETHING !", True, (0, 0, 0))
+        pawn_text = font.render("ASK VINNY FOR A LOAN", True, (0, 0, 0))
         text_center = pawn_text.get_rect(center = (pawn_button.center))
         screen.blit(pawn_text, text_center)
 
@@ -213,37 +193,18 @@ while running:
     elif current == "push":
         textdraw("PUSH !", 500, 300, "yellow", scale = 3)
     elif current == "pawn_shop":
-        textdraw("OUT OF CHIPS!! WHAT CAN YOU PAWN ?", 500, 300, "orange", scale = 1)
+        textdraw("OUT OF CHIPS!! VINNY MIGHT HELP...", 500, 300, "orange", scale = 1)
     
     if current == "blackjack":
         textdraw("BLACKJACK !", 500, 300, "pink", scale = 3)
     elif current == "surrender":
         textdraw("YOU SURRENDERED !", 500, 300, "red", scale = 3)
-    elif current == "capture":
-        textdraw("HOLD UP SOMETHING TO CAPTURE", 500, 300, "white", scale = 2)
 
     if (current == "player_turn") and (len(player) == 2):
         pygame.draw.rect(screen, "white", surrender_button)
         surrender_text = font.render("SURRENDER", True, (0, 0, 0))
         surrender_center = surrender_text.get_rect(center = (surrender_button.center))
         screen.blit(surrender_text, surrender_center)
-
-    if current == "capture":
-        pygame.draw.rect(screen, "white", photo_button)
-        photo_text = font.render("TAKE PHOTO", True, (0, 0, 0))
-        photo_center = photo_text.get_rect(center = (photo_button.center))
-        screen.blit(photo_text, photo_center)
-
-        if cam is not None:
-            frame = get_frame(cam)
-            if frame is not None:
-                cam_pic = pygame.image.frombuffer(frame.tobytes(), (640, 480), "BGR")
-                cam_pic = pygame.transform.scale(cam_pic, (320, 240))
-                screen.blit(cam_pic, (340, 30))
-
-    if snap_pic is not None:
-        pygame.draw.rect(screen, "white", (700, 60, 220, 200))
-        screen.blit(snap_pic, (710, 70))
 
     if (pay_time > 0):
         textdraw(pay_txt, 500, 340, "yellow", scale = 2)
@@ -256,11 +217,11 @@ while running:
         textdraw("PLACE YOUR BET", 500, 300, "white", scale = 3)
         textdraw("UP / DOWN to change, ENTER to deal", 500, 360, "white", scale = 1)
 
-    if (current == "menu"):
+    if current == "menu":
         screen.fill((15, 40, 20))
-        textdraw("LUCKY VINNY'S", 500, 300, "white", scale = 3)
+        textdraw("LUCKY VINNY'S", 500, 250, "yellow", scale = 3)
         pygame.draw.rect(screen, "white", play_button)
-        play_text = font.render("PLAY!", True, (0, 0, 0))
+        play_text = font.render("PLAY", True, (0, 0, 0))
         play_center = play_text.get_rect(center = (play_button.center))
         screen.blit(play_text, play_center)
 
@@ -268,6 +229,4 @@ while running:
 
     clock.tick(60)
 
-if cam is not None:
-    cam.release()
 pygame.quit()
