@@ -5,6 +5,7 @@ from webcam import get_frame, open_cam
 pygame.init()
 
 font = pygame.font.SysFont("arial", 30)
+big_font = pygame.font.SysFont("arial", 80, bold = True)
 
 screen = pygame.display.set_mode((1000, 700))
 
@@ -29,7 +30,7 @@ def draw_card(card, x, y):
 def card_back(x, y):
     pygame.draw.rect(screen, "white", (x, y, 100, 150), border_radius = 8)
     pygame.draw.rect(screen, (150, 20, 20), (x + 5, y + 5, 90, 140), border_radius = 8)
-    v = font.render("V", True, (230, 190, 60))
+    v = big_font.render("V", True, (230, 190, 60))
     v_rect = v.get_rect(center = (x + 50, y + 75))
     screen.blit(v, v_rect)
 
@@ -109,7 +110,7 @@ while running:
         if event.type == pygame.QUIT:
             running = False
         if event.type == pygame.KEYDOWN:
-            if (event.key == pygame.K_r) and (current != "player_turn") and (current != "pawn_shop") and (current != "capture"):
+            if (event.key == pygame.K_r) and (current != "player_turn") and (current != "pawn_shop") and (current != "capture") and (current != "betting"):
                 if chips <= 0:
                     current = "pawn_shop"
                 else:
@@ -168,15 +169,16 @@ while running:
 
     screen.fill((20, 90, 40))
 
-    pygame.draw.rect(screen, "white", hit_button)
-    hit_text = font.render("HIT!", True, (0, 0, 0))
-    hit_center = hit_text.get_rect(center = (hit_button.center))
-    screen.blit(hit_text, hit_center)
+    if current != "betting":
+        pygame.draw.rect(screen, "white", hit_button)
+        hit_text = font.render("HIT!", True, (0, 0, 0))
+        hit_center = hit_text.get_rect(center = (hit_button.center))
+        screen.blit(hit_text, hit_center)
 
-    pygame.draw.rect(screen, "white", stand_button)
-    stand_text = font.render("STAND!", True, (0, 0, 0))
-    stand_center = stand_text.get_rect(center = (stand_button.center))
-    screen.blit(stand_text, stand_center)
+        pygame.draw.rect(screen, "white", stand_button)
+        stand_text = font.render("STAND!", True, (0, 0, 0))
+        stand_center = stand_text.get_rect(center = (stand_button.center))
+        screen.blit(stand_text, stand_center)
 
     if current == "pawn_shop":
         pygame.draw.rect(screen, "white", pawn_button)
@@ -200,18 +202,18 @@ while running:
     screen.blit(chips_font, (100, 370))
 
     if current == "busted":
-        textdraw("BUSTED !", 500, 300, "red", scale = 4)
+        textdraw("BUSTED !", 500, 300, "red", scale = 3)
     elif current == "win":
-        textdraw("YOU WON !", 500, 300, "green", scale = 4)
+        textdraw("YOU WON !", 500, 300, "green", scale = 3)
     elif current == "lose":
-        textdraw("DEALER WON !", 500, 300, "white", scale = 4)
+        textdraw("DEALER WON !", 500, 300, "white", scale = 3)
     elif current == "push":
-        textdraw("PUSH !", 500, 300, "yellow", scale = 4)
+        textdraw("PUSH !", 500, 300, "yellow", scale = 3)
     elif current == "pawn_shop":
-        textdraw("OUT OF CHIPS!! WHAT CAN YOU PAWN ?", 500, 300, "darkgrey", scale = 1)
+        textdraw("OUT OF CHIPS!! WHAT CAN YOU PAWN ?", 500, 300, "orange", scale = 1)
     
     if current == "blackjack":
-        textdraw("BLACKJACK !", 500, 300, "pink", scale = 4)
+        textdraw("BLACKJACK !", 500, 300, "pink", scale = 3)
     elif current == "surrender":
         textdraw("YOU SURRENDERED !", 500, 300, "red", scale = 3)
     elif current == "capture":
