@@ -104,7 +104,7 @@ while running:
             running = False
         if event.type == pygame.KEYDOWN:
             if (event.key == pygame.K_r) and (current != "player_turn") and (current != "pawn_shop") and (current != "betting") and (current != "menu"):
-                if chips <= 0:
+                if chips < 5:
                     current = "pawn_shop"
                 else:
                     new_round()
@@ -186,19 +186,25 @@ while running:
 
     if current == "busted":
         textdraw("BUSTED !", 500, 300, "red", scale = 3)
+        textdraw("Press R to continue", 500, 390, "white", scale = 1)
     elif current == "win":
         textdraw("YOU WON !", 500, 300, "green", scale = 3)
+        textdraw("Press R to continue", 500, 390, "white", scale = 1)
     elif current == "lose":
         textdraw("DEALER WON !", 500, 300, "white", scale = 3)
+        textdraw("Press R to continue", 500, 390, "white", scale = 1)
     elif current == "push":
         textdraw("PUSH !", 500, 300, "yellow", scale = 3)
+        textdraw("Press R to continue", 500, 390, "white", scale = 1)
     elif current == "pawn_shop":
         textdraw("OUT OF CHIPS!! VINNY MIGHT HELP...", 500, 300, "orange", scale = 1)
     
     if current == "blackjack":
         textdraw("BLACKJACK !", 500, 300, "pink", scale = 3)
+        textdraw("Press R to continue", 500, 390, "white", scale = 1)
     elif current == "surrender":
         textdraw("YOU SURRENDERED !", 500, 300, "red", scale = 3)
+        textdraw("Press R to continue", 500, 390, "white", scale = 1)
 
     if (current == "player_turn") and (len(player) == 2):
         pygame.draw.rect(screen, "white", surrender_button)
@@ -207,7 +213,7 @@ while running:
         screen.blit(surrender_text, surrender_center)
 
     if (pay_time > 0):
-        textdraw(pay_txt, 500, 340, "yellow", scale = 2)
+        textdraw(pay_txt, 500, 200, "yellow", scale = 2)
         pay_time -= 1
 
     bet_font = font.render(f"Bet: {bet}", True, (255, 255, 255))
