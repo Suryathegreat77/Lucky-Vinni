@@ -119,6 +119,12 @@ while running:
             if (current == "betting") and (event.key == pygame.K_RETURN):
                 deal()
 
+            if event.key == pygame.K_p and (current == "betting"):
+                amount = min(debt, chips - 5)
+                if (amount > 0):
+                    chips -= amount
+                    debt -= amount
+                    bet = min(bet, chips)
         if event.type == pygame.MOUSEBUTTONDOWN:
             if (hit_button.collidepoint(event.pos) == True) and (current == "player_turn"):
                 player.append(deck.pop())
@@ -228,6 +234,8 @@ while running:
     if current == "betting":
         textdraw("PLACE YOUR BET", 500, 300, "white", scale = 3)
         textdraw("UP / DOWN to change, ENTER to deal", 500, 360, "white", scale = 1)
+        if debt > 0:
+            textdraw("P to pay Vinny", 500, 400, "orange", scale = 1)
 
     if current == "menu":
         screen.fill((15, 40, 20))
